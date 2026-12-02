@@ -108,29 +108,141 @@ button{transition:.15s}button:hover{transform:translateY(-1px)}
 .toast{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);padding:10px 14px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:320px;animation:fade .2s}
 .toast.err{border-left-color:#ff6b6b}.toast.ok{border-left-color:#2fbf6a}
 @media(max-width:800px){body{grid-template-columns:1fr}.tabs{grid-column:1;grid-row:auto;flex-direction:row;overflow:auto;position:static;padding:10px 14px}main{grid-column:1;grid-row:auto;padding:12px}}
+
+/* ===== v3 polish ===== */
+:root{color-scheme:dark;--ring:color-mix(in srgb,var(--acc) 40%,transparent)}
+[data-theme=light]{color-scheme:light}
+body{font:14px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--line);border-radius:10px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:var(--mut);background-clip:padding-box;border:2px solid transparent}
+input[type=checkbox]{accent-color:var(--acc)}
+.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+header{padding:10px 22px;gap:10px}
+header h1{display:flex;align-items:center;gap:10px;font-size:18px;background:none;color:var(--txt);-webkit-text-fill-color:initial;margin-right:6px}
+.logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-size:15px}
+header .grp{display:flex;gap:6px;align-items:center}
+header button{padding:6px 11px}
+header .dd-btn{min-height:34px;padding:6px 10px}
+.badge{padding:4px 10px}
+
+.tabs{gap:2px}
+.tab{display:flex;align-items:center;gap:11px;padding:10px 14px;font-weight:500}
+.tab .i{opacity:.8}
+.tab.on .i{opacity:1;color:var(--acc)}
+
+.pane{padding:22px;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.22)}
+.ph{margin:0 0 16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.ph h2{margin:0;font-size:21px;letter-spacing:-.2px}
+.ph p{margin:3px 0 0;color:var(--mut)}
+h3.sh{margin:20px 0 10px;font-size:15px}
+
+label{font-weight:500;margin:12px 0 5px}
+textarea,input[type=text],input[type=password],input[type=number]{border-radius:10px;padding:9px 11px;transition:border-color .15s,box-shadow .15s}
+textarea:focus,input:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px var(--ring)}
+button{border-radius:10px;padding:8px 14px;font-weight:500}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.pri{box-shadow:0 6px 18px color-mix(in srgb,var(--acc) 35%,transparent)}
+button.pri:hover{filter:brightness(1.08)}
+button.dng:hover{background:color-mix(in srgb,#ff6b6b 14%,transparent)}
+.dry{border-radius:10px}
+.preview,.list{border-radius:12px}
+
+/* overview */
+.hero{padding:18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 16%,var(--inp)),var(--inp) 70%)}
+.hero .av{width:72px;height:72px;border-radius:20px;display:grid;place-items:center;font-size:30px;font-weight:800;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;flex:none}
+.hero h2{font-size:26px;letter-spacing:-.3px}
+.hero small{color:var(--mut)}
+.stat{flex-direction:row;align-items:center;gap:12px;padding:14px}
+.stat>div:last-child{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.stat b{font-size:24px;background:none;color:var(--txt);-webkit-text-fill-color:initial}
+.stat .ib{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
+.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.qcard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px;border-radius:14px;background:var(--inp)}
+.qcard .i{width:22px;height:22px;color:var(--acc);margin-bottom:4px}
+.qcard b{font-size:15px}.qcard span{color:var(--mut);font-size:12.5px}
+.qcard:hover{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--inp))}
+.tip{color:var(--mut);margin-top:18px}
+
+/* previews + manage */
+.cat{margin:12px 0 4px;font-size:13px}
+.ch{display:flex;align-items:center;gap:8px;margin:3px 0 3px 10px}
+.tl{font-size:11px;font-weight:600;padding:1px 7px;border-radius:6px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--mut);flex:none;min-width:52px;text-align:center}
+.pill{margin-left:6px;font-size:11px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
+.pill.staff{color:#ffb347;border-color:color-mix(in srgb,#ffb347 45%,transparent)}
+.pill.readonly{color:#4fc3ff;border-color:color-mix(in srgb,#4fc3ff 45%,transparent)}
+.pill.nsfw{color:#ff6b6b;border-color:color-mix(in srgb,#ff6b6b 45%,transparent)}
+.mrow{padding:3px 4px;border-radius:10px}
+.mrow:hover{background:color-mix(in srgb,var(--acc) 7%,transparent)}
+.mrow button{padding:4px 8px}.mrow .i{width:15px;height:15px}
+.mrow input[type=text]{padding:6px 9px}
+
+/* activity log */
+.logwrap{margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--inp)}
+.loghead{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 6px 14px;border-bottom:1px solid var(--line);color:var(--mut);font-size:12px;font-weight:600}
+.loghead button{padding:3px 10px;font-size:12px}
+#log{margin:0;border:0;border-radius:0;background:transparent;height:150px}
+#log:empty::before{content:"Nothing yet. Actions you run will show up here.";color:var(--mut)}
+
+/* login */
+#login>div{box-shadow:0 20px 60px rgba(0,0,0,.4);width:340px}
+#login h1{display:flex;align-items:center;gap:10px;font-size:20px;margin:0 0 6px;background:none;color:var(--txt);-webkit-text-fill-color:initial}
+
+/* dropdowns */
+.dd{position:relative;display:block;width:100%}
+header .dd,.mrow .dd{display:inline-block;width:auto}
+.mrow .dd{flex:none}
+.dd>select{display:none}
+.dd-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;background:var(--inp);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-height:38px;font-weight:400;transform:none!important}
+.dd-btn:hover{border-color:color-mix(in srgb,var(--acc) 60%,var(--line))}
+.dd.open .dd-btn,.dd-btn:focus-visible{border-color:var(--acc);box-shadow:0 0 0 3px var(--ring);outline:0}
+.dd-btn .lbl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dd-btn.ph .lbl{color:var(--mut)}
+.dd-btn svg{width:16px;height:16px;stroke:var(--mut);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;transition:transform .15s}
+.dd.open .dd-btn svg{transform:rotate(180deg)}
+.dd.dis .dd-btn{opacity:.5;cursor:not-allowed}
+.mrow .dd-btn{padding:5px 9px;min-height:30px;font-size:13px}
+.dd-menu{position:fixed;z-index:100;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 48px rgba(0,0,0,.45);padding:5px;overflow:auto;max-width:min(420px,92vw);animation:pop .12s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
+.dd-search{margin:2px 0 6px!important;padding:7px 10px!important}
+.dd-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;cursor:pointer;color:var(--txt);white-space:nowrap}
+.dd-item .t{overflow:hidden;text-overflow:ellipsis;flex:1}
+.dd-item.act{background:color-mix(in srgb,var(--acc) 16%,transparent)}
+.dd-item.sel{color:var(--acc);font-weight:600}
+.dd-item.muted{color:var(--mut)}
+.dd-item svg{width:15px;height:15px;stroke:var(--acc);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dd-dot{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 0 2px color-mix(in srgb,var(--txt) 15%,transparent)}
+.dd-empty{padding:10px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 
-<div id="login"><div><h1>Server Builder</h1><label>Dashboard password</label>
+<div id="login"><div><h1><span class="logo">✦</span>Server Builder</h1><label>Dashboard password</label>
 <input type="password" id="pw"><div class="btns"><button class="pri" id="loginBtn">Log in</button></div><p id="loginErr" class="err"></p></div></div>
 
 <header>
-<h1>✦ Server Builder</h1>
+<h1><span class="logo">✦</span>Server Builder</h1>
 <select id="guild" style="min-width:170px"></select><span class="badge" id="feat">pick a server</span>
 <span style="flex:1"></span>
-<input type="text" id="pn" placeholder="preset name" style="width:130px"><select id="ps"></select>
-<button id="pSave">Save</button><button id="pLoad">Load</button><button id="pDel">Del</button>
-<select id="theme"><option value="dark">Dark</option><option value="light">Light</option><option value="midnight">Midnight</option><option value="rose">Rose</option><option value="forest">Forest</option></select>
+<div class="grp"><input type="text" id="pn" placeholder="preset name" style="width:130px"><select id="ps" style="min-width:120px"></select>
+<button id="pSave">Save</button><button id="pLoad">Load</button><button id="pDel">Delete</button></div>
+<select id="theme"><option value="dark" data-dot="#7c5cff">Dark</option><option value="light" data-dot="#d9dce6">Light</option><option value="midnight" data-dot="#2f8bff">Midnight</option><option value="rose" data-dot="#ff4f8b">Rose</option><option value="forest" data-dot="#2fd37a">Forest</option></select>
 <label class="dry" title="Simulate everything, change nothing"><input type="checkbox" id="dry"> Dry run</label><button id="logout">Log out</button>
 </header>
 
-<div class="tabs"><button class="tab on" data-t="home">🏠 Overview</button><button class="tab" data-t="roles">🎭 Roles</button><button class="tab" data-t="chan">💬 Channels</button><button class="tab" data-t="manage">🛠️ Manage existing</button><button class="tab" data-t="srv">⚙️ Server</button><button class="tab" data-t="help">❓ Help</button></div>
+<div class="tabs"><button class="tab on" data-t="home" data-ico="home">Overview</button><button class="tab" data-t="roles" data-ico="roles">Roles</button><button class="tab" data-t="chan" data-ico="chan">Channels</button><button class="tab" data-t="manage" data-ico="manage">Manage existing</button><button class="tab" data-t="srv" data-ico="srv">Server</button><button class="tab" data-t="help" data-ico="help">Help</button></div>
 <main>
 
-<section class="pane on" id="p-home"><div class="hero"><img id="h_icon" alt=""><div><h2 id="h_name">Pick a server</h2><small id="h_sub"></small></div></div>
-<div class="stats" id="h_stats"></div><h3>Quick start</h3>
-<div class="chips"><button class="pri" data-go="roles">Build roles</button><button class="pri" data-go="chan">Build channels</button><button data-go="manage">Manage existing</button><button data-go="srv">Server settings</button></div>
-<p><small>Tip: tick <b>Dry run</b> in the top bar to preview every action in the log without changing your server.</small></p></section>
-<section class="pane" id="p-roles"><div class="grid"><div>
+<section class="pane on" id="p-home"><div class="hero"><div class="av" id="h_av">?</div><img id="h_icon" alt=""><div><h2 id="h_name">Pick a server</h2><small id="h_sub"></small></div></div>
+<div class="stats" id="h_stats"></div><h3 class="sh">Quick start</h3>
+<div class="qs">
+<button class="qcard" data-go="roles" data-ico="roles"><b>Build roles</b><span>Gradients, icons and permission presets</span></button>
+<button class="qcard" data-go="chan" data-ico="chan"><b>Build channels</b><span>Categories and channels from a plain text layout</span></button>
+<button class="qcard" data-go="manage" data-ico="manage"><b>Manage existing</b><span>Rename, reorder, re-permission or delete</span></button>
+<button class="qcard" data-go="srv" data-ico="srv"><b>Server settings</b><span>Verification, notifications, welcome message</span></button>
+</div>
+<p class="tip"><small>Tip: turn on <b>Dry run</b> in the top bar to preview every action in the log without changing your server.</small></p></section>
+<section class="pane" id="p-roles"><div class="ph"><h2>Roles</h2><p>Create styled roles in bulk, one per line.</p></div><div class="grid"><div>
 <label>Quick templates</label><div class="chips" id="r_tpl"></div><label>Gradient palettes</label><div class="chips" id="r_sw"></div><label>One role per line. Extras after <code>|</code> in any order: <code>#hex #hex hoist nohoist mention nomention perm:mod icon:🔥</code></label>
 <textarea id="r_text" data-g="roles" placeholder="Owner | perm:admin icon:👑&#10;Moderator | perm:mod&#10;Member | #00ffa3 | #0066ff | perm:member&#10;Muted | perm:muted nohoist"></textarea>
 <div class="row">
@@ -151,7 +263,7 @@ button{transition:.15s}button:hover{transform:translateY(-1px)}
 <div class="btns"><button class="pri" id="r_go">Create roles</button><button id="r_pull">Load from server</button><button id="r_exp">Export JSON</button><button id="r_imp">Import JSON</button><button class="dng" id="r_undo">Undo this tool's builds</button></div>
 </div><div><label>Live preview</label><div class="preview" id="r_prev"></div></div></div></section>
 
-<section class="pane" id="p-chan"><div class="grid"><div>
+<section class="pane" id="p-chan"><div class="ph"><h2>Channels</h2><p>Describe your categories and channels, then create them in one go.</p></div><div class="grid"><div>
 <label>Quick templates</label><div class="chips" id="c_tpl"></div><label><code># Category [staff]</code> then <code>type: name | topic or limit [nsfw] [staff] [readonly]</code> — types: text, voice, announce, stage, forum</label>
 <textarea id="c_text" data-g="chan"></textarea>
 <div class="row"><div><label>Channel font</label><select id="c_font" data-g="chan"></select></div><div><label>Category font</label><select id="c_catfont" data-g="chan"></select></div></div>
@@ -166,17 +278,16 @@ button{transition:.15s}button:hover{transform:translateY(-1px)}
 <div><label>Thread auto-archive</label><select id="c_arch" data-g="chan"><option value="0">Discord default</option><option value="60">1 hour</option><option value="1440">24 hours</option><option value="4320">3 days</option><option value="10080">7 days</option></select></div>
 <div><label>Forum tags (comma separated)</label><input type="text" id="c_tags" data-g="chan" placeholder="Help, Bug, Idea"></div>
 <div><label>Forum default reaction</label><input type="text" id="c_react" data-g="chan" placeholder="👍"></div></div>
-<div class="chk"><input type="checkbox" id="c_emoji" data-g="chan" checked><label>Auto emoji by type</label></div>
 <div class="chk"><input type="checkbox" id="c_upper" data-g="chan" checked><label>UPPERCASE category names</label></div>
 <div class="btns"><button class="pri" id="c_go">Create channels</button><button id="c_exp">Export JSON</button><button id="c_imp">Import JSON</button><button class="dng" id="c_undo">Undo this tool's builds</button></div>
 </div><div><label>Live preview</label><div class="preview" id="c_prev"></div></div></div></section>
 
-<section class="pane" id="p-manage"><div class="grid" style="grid-template-columns:1fr 1fr">
-<div><div class="btns" style="margin:0 0 8px"><button id="m_rl">Load roles</button><button class="dng" id="m_rd">Delete selected</button></div><input type="text" id="m_rf" placeholder="🔍 Filter roles…" style="margin-bottom:6px"><div class="list" id="m_roles"></div></div>
-<div><div class="btns" style="margin:0 0 8px"><button id="m_cl">Load channels</button><button class="dng" id="m_cd">Delete selected</button></div><input type="text" id="m_cf" placeholder="🔍 Filter channels…" style="margin-bottom:6px"><div class="list" id="m_chans"></div></div></div>
+<section class="pane" id="p-manage"><div class="ph"><h2>Manage existing</h2><p>Edit what is already on the server.</p></div><div class="grid" style="grid-template-columns:1fr 1fr">
+<div><div class="btns" style="margin:0 0 8px"><button id="m_rl">Load roles</button><button class="dng" id="m_rd">Delete selected</button></div><input type="text" id="m_rf" placeholder="Filter roles…" style="margin-bottom:6px"><div class="list" id="m_roles"></div></div>
+<div><div class="btns" style="margin:0 0 8px"><button id="m_cl">Load channels</button><button class="dng" id="m_cd">Delete selected</button></div><input type="text" id="m_cf" placeholder="Filter channels…" style="margin-bottom:6px"><div class="list" id="m_chans"></div></div></div>
 <p><small>Rename by editing a name and leaving the box. ▲▼ reorder within the same category. Dropdowns apply permission presets or channel access immediately.</small></p></section>
 
-<section class="pane" id="p-srv"><div class="grid" style="grid-template-columns:1fr 1fr"><div>
+<section class="pane" id="p-srv"><div class="ph"><h2>Server</h2><p>Core settings and a welcome message.</p></div><div class="grid" style="grid-template-columns:1fr 1fr"><div>
 <h3>Server settings</h3><button id="s_load">Load current</button>
 <label>Server name</label><input type="text" id="s_name">
 <label>Verification level</label><select id="s_ver"><option value="0">None</option><option value="1">Low (verified email)</option><option value="2">Medium (5 min)</option><option value="3">High (10 min)</option><option value="4">Highest (phone)</option></select>
@@ -187,18 +298,31 @@ button{transition:.15s}button:hover{transform:translateY(-1px)}
 <label>Message (<code>{server}</code> = server name)</label><textarea id="s_msg" data-g="srv" style="min-height:120px">Welcome to {server}! 🎉 Read the rules and say hi.</textarea>
 <div class="btns"><button id="s_lc">Load channels</button><button class="pri" id="s_send">Send message</button></div></div></div></section>
 
-<section class="pane" id="p-help">
+<section class="pane" id="p-help"><div class="ph"><h2>Help</h2><p>Things worth knowing before you build.</p></div>
 <p><b>Gradient roles</b> need Boost Level 3 (enhanced role colors); <b>role icons</b> need Boost Level 2. The tool retries without them if Discord refuses.</p>
 <p><b>Role position:</b> drag the bot's role high in Server Settings → Roles so it can edit/delete roles below it.</p>
 <p><b>Undo</b> deletes everything this dashboard created (tracked in this browser) for the selected server.</p>
 <p><b>Presets</b> (header) save your whole Roles + Channels + Welcome setup under a name, in this browser. Use Export JSON to move them.</p>
 <p><b>Forum / stage / announcement</b> channels need Community enabled. Welcome message needs the bot to have Send Messages there.</p></section>
 
-<div id="log"></div></main><div id="toasts"></div>
+<div class="logwrap"><div class="loghead"><span>Activity log</span><button id="logClear">Clear</button></div><div id="log"></div></div></main><div id="toasts"></div>
 
 <script>
 const $=i=>document.getElementById(i);
 const h=(t,p,...c)=>{const e=document.createElement(t);Object.assign(e,p||{});c.forEach(x=>e.append(x));return e};
+const ICON={
+home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
+roles:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+chan:'<path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/>',
+manage:'<path d="M4 6h8M16 6h4M4 12h2M10 12h10M4 18h10M18 18h2"/><circle cx="14" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/>',
+srv:'<rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/>',
+help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>',
+members:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 3-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.2.6 3.5 2.4 3.5 6"/>',
+online:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+boost:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'};
+const ico=n=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+(ICON[n]||'')+'</svg>';
 let pw=sessionStorage.getItem('sb_pw')||'',solidOnly=false;
 async function api(method,path,body){
   if($('dry')&&$('dry').checked&&method!=='GET'){log('[dry run] '+method+' '+path+(body&&body.name?' — '+body.name:''));return{status:200,data:{id:'dry'}}}
@@ -313,7 +437,7 @@ async function pullRoles(){
   ['r_prefix','r_suffix'].forEach(i=>$(i).value='');$('r_font').value='Normal';renderRoles();persist();log('Loaded roles from server.','ok')}
 
 /* channels */
-const TYPES={text:0,voice:2,announce:5,news:5,stage:13,forum:15},EMO={0:'💬',2:'🔊',5:'📢',13:'🎙️',15:'🗂️'};
+const TYPES={text:0,voice:2,announce:5,news:5,stage:13,forum:15},TL={0:'text',2:'voice',5:'announce',13:'stage',15:'forum'};
 const TAGS=/\[(nsfw|private|staff|readonly)\]/ig;
 function tagInfo(str){const t={};(str.match(TAGS)||[]).forEach(x=>t[x.slice(1,-1).toLowerCase()]=1);return{nsfw:!!t.nsfw,mode:(t.private||t.staff)?'staff':t.readonly?'readonly':null}}
 function parseChan(text){
@@ -326,12 +450,15 @@ function parseChan(text){
   return cats.filter(c=>c.name||c.ch.length)}
 const fmtCat=(n,s)=>s.c_catstyle.replace('{n}',stylize(s.c_upper?n.toUpperCase():n,s.c_catfont)).slice(0,100);
 function fmtChan(c,s){const base=stylize((c.type===0||c.type===5)?c.name.toLowerCase().replace(/\s+/g,'-'):c.name,s.c_font);
-  return((s.c_emoji?(EMO[c.type]||''):'')+(s.c_sep==='none'?'':s.c_sep)+base).slice(0,100)}
-const LOCK={staff:'  🔒',readonly:'  📖'};
+  return((s.c_sep==='none'?'':s.c_sep)+base).slice(0,100)}
+const LOCK={staff:'staff only',readonly:'read-only'};
 function renderChan(){const s=getState('chan'),el=$('c_prev');el.innerHTML='';
+  const pill=(t,c)=>h('span',{className:'pill '+c,textContent:t});
   parseChan(s.c_text).forEach(c=>{
-    if(c.name)el.append(h('div',{className:'cat',textContent:fmtCat(c.name,s)+(LOCK[c.mode]||'')}));
-    c.ch.forEach(x=>{const m=x.mode||(c.mode?null:(s.c_def!=='public'?s.c_def:null));el.append(h('div',{className:'ch',textContent:fmtChan(x,s)+(LOCK[m]||'')+(x.nsfw?'  🔞':'')}))})})}
+    if(c.name){const d=h('div',{className:'cat',textContent:fmtCat(c.name,s)});if(LOCK[c.mode])d.append(pill(LOCK[c.mode],c.mode));el.append(d)}
+    c.ch.forEach(x=>{const m=x.mode||(c.mode?null:(s.c_def!=='public'?s.c_def:null));
+      const d=h('div',{className:'ch'},h('span',{className:'tl',textContent:TL[x.type]||'text'}),fmtChan(x,s));
+      if(LOCK[m])d.append(pill(LOCK[m],m));if(x.nsfw)d.append(pill('nsfw','nsfw'));el.append(d)})})}
 function ow(mode,type,ids){
   if(!mode||mode==='public')return[];
   const V=bit(10),S=bit(11)|bit(35)|bit(36)|bit(38),Sp=bit(21),o=[];
@@ -383,7 +510,7 @@ async function loadRoles(){
     name.onchange=async()=>note(await api('PATCH','/guilds/'+gid()+'/roles/'+r.id,{name:name.value}),'renamed → '+name.value);
     const pp=h('select',{disabled:r.managed});['perms…','none','guest','member','mod','admin','muted'].forEach(k=>pp.append(h('option',{value:k,textContent:k})));
     pp.onchange=async()=>{if(!PRE[pp.value])return;note(await api('PATCH','/guilds/'+gid()+'/roles/'+r.id,{permissions:permOf(PRE[pp.value])}),r.name+' → '+pp.value+' permissions');pp.selectedIndex=0};
-    const del=h('button',{textContent:'🗑',disabled:r.managed,onclick:async()=>{if(!confirm('Delete role '+r.name+'?'))return;note(await api('DELETE','/guilds/'+gid()+'/roles/'+r.id),'deleted '+r.name);loadRoles()}});
+    const del=h('button',{innerHTML:ico('trash'),title:'Delete',disabled:r.managed,onclick:async()=>{if(!confirm('Delete role '+r.name+'?'))return;note(await api('DELETE','/guilds/'+gid()+'/roles/'+r.id),'deleted '+r.name);loadRoles()}});
     box.append(h('div',{className:'mrow'},chk,dot,name,pp,del))})}
 async function loadChans(){
   if(!gid())return;const r=await api('GET','/guilds/'+gid()+'/channels');if(r.status!==200)return log(msg(r),'err');
@@ -402,8 +529,8 @@ async function loadChans(){
       const sib=CH.filter(x=>(x.parent_id||null)===(c.parent_id||null)&&(x.type===4)===(c.type===4)).sort(byPos),i=sib.findIndex(x=>x.id===c.id),j=i+d;
       if(j<0||j>=sib.length)return;[sib[i],sib[j]]=[sib[j],sib[i]];
       note(await api('PATCH','/guilds/'+gid()+'/channels',sib.map((x,k)=>({id:x.id,position:k}))),'moved '+c.name);loadChans()};
-    const del=h('button',{textContent:'🗑',onclick:async()=>{if(!confirm('Delete '+c.name+'?'))return;note(await api('DELETE','/channels/'+c.id),'deleted '+c.name);loadChans()}});
-    const row=h('div',{className:'mrow'+(c.parent_id?' ind':'')},chk,h('span',{textContent:c.type===4?'📁':(EMO[c.type]||'#')}),name,h('button',{textContent:'▲',onclick:mv(-1)}),h('button',{textContent:'▼',onclick:mv(1)}),acc,del);
+    const del=h('button',{innerHTML:ico('trash'),title:'Delete',onclick:async()=>{if(!confirm('Delete '+c.name+'?'))return;note(await api('DELETE','/channels/'+c.id),'deleted '+c.name);loadChans()}});
+    const row=h('div',{className:'mrow'+(c.parent_id?' ind':'')},chk,h('span',{className:'tl',textContent:c.type===4?'category':(TL[c.type]||'text')}),name,h('button',{textContent:'▲',onclick:mv(-1)}),h('button',{textContent:'▼',onclick:mv(1)}),acc,del);
     box.append(row)});
   $('s_chan').innerHTML='';CH.filter(c=>[0,5].includes(c.type)).sort(byPos).forEach(c=>$('s_chan').append(h('option',{value:c.id,textContent:'# '+c.name})))}
 
@@ -435,6 +562,73 @@ async function checkFeat(){
   if(!gid())return;try{const r=await api('GET','/guilds/'+gid()),f=(r.data&&r.data.features)||[];solidOnly=!f.includes('ENHANCED_ROLE_COLORS');
     $('feat').textContent=solidOnly?'Gradients: need Boost L3 (solid fallback)':'Gradients: supported ✓'}catch(e){}}
 function doLogin(){pw=$('pw').value;sessionStorage.setItem('sb_pw',pw);$('loginErr').textContent='';loadGuilds().catch(e=>$('loginErr').textContent=e.message)}
+
+/* custom dropdowns */
+(function(){
+  const CHEV='<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',TICK='<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';
+  let cur=null;
+  const isPh=o=>!!o&&/…$/.test(o.textContent);
+  function closeMenu(){if(!cur)return;cur.menu.remove();cur.wrap.classList.remove('open');cur.btn.setAttribute('aria-expanded','false');document.removeEventListener('keydown',cur.key,true);document.removeEventListener('mousedown',cur.out,true);document.removeEventListener('scroll',cur.scr,true);window.removeEventListener('resize',closeMenu);cur=null}
+  function enhance(sel){
+    if(sel._dd||sel.multiple)return;
+    const wrap=h('div',{className:'dd'}),btn=h('button',{type:'button',className:'dd-btn'}),lbl=h('span',{className:'lbl'});
+    btn.setAttribute('aria-haspopup','listbox');btn.setAttribute('aria-expanded','false');
+    btn.append(lbl);btn.insertAdjacentHTML('beforeend',CHEV);
+    if(sel.style.minWidth)wrap.style.minWidth=sel.style.minWidth;
+    sel.parentNode.insertBefore(wrap,sel);wrap.append(btn,sel);
+    const dd={wrap,btn,sel,refresh(){
+      const o=sel.options[sel.selectedIndex];lbl.textContent=o?o.textContent:'Nothing to pick yet';
+      btn.classList.toggle('ph',!o||isPh(o));wrap.classList.toggle('dis',sel.disabled);btn.disabled=sel.disabled}};
+    sel._dd=dd;dd.refresh();
+    function open(){
+      if(cur&&cur.sel===sel)return closeMenu();closeMenu();
+      const opts=[...sel.options];if(!opts.length)return;
+      const menu=h('div',{className:'dd-menu',role:'listbox'});let search=null,act=sel.selectedIndex;
+      if(opts.length>8){search=h('input',{type:'text',className:'dd-search',placeholder:'Search…'});menu.append(search)}
+      const items=opts.map((o,i)=>{
+        const it=h('div',{className:'dd-item'+(i===sel.selectedIndex?' sel':'')+(isPh(o)?' muted':''),role:'option'});
+        if(o.dataset.dot){const d=h('span',{className:'dd-dot'});d.style.background=o.dataset.dot;it.append(d)}
+        it.append(h('span',{className:'t',textContent:o.textContent}));
+        if(i===sel.selectedIndex)it.insertAdjacentHTML('beforeend',TICK);
+        it.onmousedown=e=>e.preventDefault();
+        it.onmouseenter=()=>{act=i;mark()};
+        it.onclick=()=>choose(i);menu.append(it);return it});
+      const empty=h('div',{className:'dd-empty',textContent:'No matches'});empty.style.display='none';menu.append(empty);
+      const vis=()=>items.map((_,i)=>i).filter(i=>items[i].style.display!=='none');
+      function mark(){items.forEach((it,i)=>it.classList.toggle('act',i===act));if(items[act])items[act].scrollIntoView({block:'nearest'})}
+      function choose(i){closeMenu();btn.focus();if(i===sel.selectedIndex)return;sel.selectedIndex=i;sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}))}
+      if(search)search.oninput=()=>{const q=search.value.toLowerCase();items.forEach((it,i)=>it.style.display=opts[i].textContent.toLowerCase().includes(q)?'':'none');
+        const v=vis();empty.style.display=v.length?'none':'block';if(v.length&&!v.includes(act))act=v[0];mark()};
+      const key=e=>{
+        if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeMenu();btn.focus();return}
+        if(e.key==='Tab'){closeMenu();return}
+        const v=vis();
+        if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!v.length)return;const p=v.indexOf(act),n=e.key==='ArrowDown'?Math.min(v.length-1,p+1):Math.max(0,p<0?0:p-1);act=v[n];mark()}
+        else if(e.key==='Enter'){e.preventDefault();if(v.includes(act))choose(act)}};
+      const out=e=>{if(!menu.contains(e.target)&&!btn.contains(e.target))closeMenu()};
+      const scr=e=>{if(!menu.contains(e.target))closeMenu()};
+      document.body.append(menu);
+      const r=btn.getBoundingClientRect(),below=innerHeight-r.bottom-14,above=r.top-14,up=below<220&&above>below;
+      menu.style.maxHeight=Math.min(320,up?above:below)+'px';menu.style.minWidth=r.width+'px';
+      if(up)menu.style.bottom=(innerHeight-r.top+6)+'px';else menu.style.top=(r.bottom+6)+'px';
+      menu.style.left=Math.max(8,Math.min(r.left,innerWidth-menu.offsetWidth-8))+'px';
+      wrap.classList.add('open');btn.setAttribute('aria-expanded','true');
+      cur={sel,wrap,btn,menu,key,out,scr};
+      document.addEventListener('keydown',key,true);document.addEventListener('mousedown',out,true);document.addEventListener('scroll',scr,true);window.addEventListener('resize',closeMenu);
+      mark();if(search)search.focus()}
+    btn.onclick=open;
+    btn.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!(cur&&cur.sel===sel))open()}});
+  }
+  ['value','selectedIndex'].forEach(k=>{const d=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,k);
+    Object.defineProperty(HTMLSelectElement.prototype,k,{configurable:true,enumerable:d.enumerable,get(){return d.get.call(this)},set(v){d.set.call(this,v);if(this._dd)this._dd.refresh()}})});
+  new MutationObserver(ms=>ms.forEach(m=>{
+    if(m.type==='childList'){m.addedNodes.forEach(n=>{if(n.nodeType!==1)return;if(n.tagName==='SELECT')enhance(n);else if(n.querySelectorAll)n.querySelectorAll('select').forEach(enhance)});if(m.target._dd)m.target._dd.refresh()}
+    else if(m.target._dd)m.target._dd.refresh()
+  })).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});
+  document.querySelectorAll('select').forEach(enhance);
+})();
+document.querySelectorAll('[data-ico]').forEach(b=>b.insertAdjacentHTML('afterbegin',ico(b.dataset.ico)));
+$('logClear').onclick=()=>{$('log').innerHTML=''};
 
 /* wire up */
 $('c_text').value='# Welcome\nannounce: announcements [readonly]\ntext: rules | Read before chatting [readonly]\ntext: introductions\n\n# Community\ntext: general | Say hi!\ntext: media\nforum: help-desk\n\n# Voice\nvoice: Lounge\nvoice: Gaming | 5\nvoice: Staff Room [staff]';
@@ -474,10 +668,12 @@ async function loadHome(){
   if(!gid())return;
   try{const[g,r,c]=await Promise.all([api('GET','/guilds/'+gid()+'?with_counts=true'),api('GET','/guilds/'+gid()+'/roles'),api('GET','/guilds/'+gid()+'/channels')]),d=g.data;
     $('h_name').textContent=d.name;$('h_sub').textContent='Boost tier '+d.premium_tier+' · ID '+d.id;
-    const ic=$('h_icon');ic.style.display=d.icon?'block':'none';if(d.icon)ic.src='https://cdn.discordapp.com/icons/'+d.id+'/'+d.icon+'.png?size=128';
+    const ic=$('h_icon');ic.style.display=d.icon?'block':'none';$('h_av').style.display=d.icon?'none':'grid';$('h_av').textContent=(d.name||'?').trim().charAt(0).toUpperCase();if(d.icon)ic.src='https://cdn.discordapp.com/icons/'+d.id+'/'+d.icon+'.png?size=128';
     $('h_stats').innerHTML='';
-    [['👥 Members',d.approximate_member_count],['🟢 Online',d.approximate_presence_count],['🚀 Boosts',d.premium_subscription_count],['🏷️ Roles',Array.isArray(r.data)?r.data.length-1:null],['💬 Channels',Array.isArray(c.data)?c.data.length:null]]
-    .forEach(x=>$('h_stats').append(h('div',{className:'stat'},h('b',{textContent:x[1]==null?'—':x[1]}),h('span',{textContent:x[0]}))))
+    const mine=CR.filter(x=>x.g===gid()).length;
+    [['members','Members',d.approximate_member_count],['online','Online',d.approximate_presence_count],['boost','Boosts',d.premium_subscription_count],['roles','Roles',Array.isArray(r.data)?r.data.length-1:null],['chan','Channels',Array.isArray(c.data)?c.data.length:null],['layers','Built with this tool',mine]]
+    .forEach(x=>{const ib=h('div',{className:'ib'});ib.innerHTML=ico(x[0]);
+      $('h_stats').append(h('div',{className:'stat'},ib,h('div',{},h('b',{textContent:x[2]==null?'—':x[2]}),h('span',{textContent:x[1]}))))})
   }catch(e){}}
 drawPresets();renderRoles();renderChan();
 if(pw)loadGuilds().catch(()=>logout());
