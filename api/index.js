@@ -243,7 +243,7 @@ header .dd,.mrow .dd{display:inline-block;width:auto}
 </div>
 <p class="tip"><small>Tip: turn on <b>Dry run</b> in the top bar to preview every action in the log without changing your server.</small></p></section>
 <section class="pane" id="p-roles"><div class="ph"><h2>Roles</h2><p>Create styled roles in bulk, one per line.</p></div><div class="grid"><div>
-<label>Quick templates</label><div class="chips" id="r_tpl"></div><label>Gradient palettes</label><div class="chips" id="r_sw"></div><label>One role per line. Extras after <code>|</code> in any order: <code>#hex #hex hoist nohoist mention nomention perm:mod icon:🔥</code></label>
+<label>Quick templates</label><div class="chips" id="r_tpl"></div><label>Gradient palettes</label><div class="chips" id="r_sw"></div><label>Name frames</label><div class="chips" id="r_fr"></div><label>One role per line. Extras after <code>|</code> in any order: <code>#hex #hex hoist nohoist mention nomention perm:mod icon:🔥</code></label>
 <textarea id="r_text" data-g="roles" placeholder="Owner | perm:admin icon:👑&#10;Moderator | perm:mod&#10;Member | #00ffa3 | #0066ff | perm:member&#10;Muted | perm:muted nohoist"></textarea>
 <div class="row">
 <div><label>Gradient mode</label><select id="r_mode" data-g="roles"><option value="all">Same gradient on every role</option><option value="spread">Flow gradient across list</option><option value="solid">Solid (color 1)</option></select></div>
@@ -264,12 +264,12 @@ header .dd,.mrow .dd{display:inline-block;width:auto}
 </div><div><label>Live preview</label><div class="preview" id="r_prev"></div></div></div></section>
 
 <section class="pane" id="p-chan"><div class="ph"><h2>Channels</h2><p>Describe your categories and channels, then create them in one go.</p></div><div class="grid"><div>
-<label>Quick templates</label><div class="chips" id="c_tpl"></div><label><code># Category [staff]</code> then <code>type: name | topic or limit [nsfw] [staff] [readonly]</code> — types: text, voice, announce, stage, forum</label>
+<label>Quick templates</label><div class="chips" id="c_tpl"></div><label>Style packs (one click sets fonts, separators and frames)</label><div class="chips" id="c_pk"></div><label><code># Category [staff]</code> then <code>type: name | topic or limit [nsfw] [staff] [readonly]</code> — types: text, voice, announce, stage, forum</label>
 <textarea id="c_text" data-g="chan"></textarea>
 <div class="row"><div><label>Channel font</label><select id="c_font" data-g="chan"></select></div><div><label>Category font</label><select id="c_catfont" data-g="chan"></select></div></div>
-<div class="row">
-<div><label>Category style</label><select id="c_catstyle" data-g="chan"><option value="{n}">Plain</option><option value="━━ {n} ━━">━━ NAME ━━</option><option value="✦ {n} ✦">✦ NAME ✦</option><option value="╭──── {n} ────╮">╭──── NAME ────╮</option><option value="・{n}">・NAME</option><option value="【 {n} 】">【 NAME 】</option><option value="» {n} «">» NAME «</option><option value="༺ {n} ༻">༺ NAME ༻</option></select></div>
-<div><label>Separator</label><select id="c_sep" data-g="chan"><option value="┃">┃</option><option value="・">・</option><option value="│">│</option><option value="｜">｜</option><option value="»">»</option><option value="✦">✦</option><option value="╏">╏</option><option value="none">none</option></select></div></div>
+<div class="row"><div><label>Category style</label><select id="c_catstyle" data-g="chan"><option value="{n}">Plain</option><option value="━━ {n} ━━">━━ NAME ━━</option><option value="═══ {n} ═══">═══ NAME ═══</option><option value="▬▬ {n} ▬▬">▬▬ NAME ▬▬</option><option value="✦ {n} ✦">✦ NAME ✦</option><option value="❖ {n} ❖">❖ NAME ❖</option><option value="◆ {n} ◆">◆ NAME ◆</option><option value="⋆｡°✩ {n} ✩°｡⋆">⋆｡°✩ NAME ✩°｡⋆</option><option value="✧･ﾟ: {n} :･ﾟ✧">✧･ﾟ: NAME :･ﾟ✧</option><option value="∘₊✧ {n} ✧₊∘">∘₊✧ NAME ✧₊∘</option><option value="⊹ {n} ⊹">⊹ NAME ⊹</option><option value="╭──── {n} ────╮">╭──── NAME ────╮</option><option value="╔═ {n} ═╗">╔═ NAME ═╗</option><option value="┏━ {n} ━┓">┏━ NAME ━┓</option><option value="・{n}">・NAME</option><option value="• {n} •">• NAME •</option><option value="【 {n} 】">【 NAME 】</option><option value="『 {n} 』">『 NAME 』</option><option value="〔 {n} 〕">〔 NAME 〕</option><option value="⟦ {n} ⟧">⟦ NAME ⟧</option><option value="⌜ {n} ⌟">⌜ NAME ⌟</option><option value="» {n} «">» NAME «</option><option value="▸ {n}">▸ NAME</option><option value="◤ {n} ◢">◤ NAME ◢</option><option value="༺ {n} ༻">༺ NAME ༻</option><option value="☾ {n} ☽">☾ NAME ☽</option><option value="[ {n} ]">[ NAME ]</option><option value="&lt; {n} &gt;">&lt; NAME &gt;</option><option value="--- {n} ---">--- NAME ---</option><option value="custom">Custom pattern…</option></select></div><div><label>Custom category pattern (<code>{n}</code> = name)</label><input type="text" id="c_catcustom" data-g="chan" placeholder="⟡ {n} ⟡"></div></div>
+<div class="row"><div><label>Channel style</label><select id="c_chstyle" data-g="chan"><option value="{s}{n}">Separator before name</option><option value="{n}">Name only</option><option value="{n}{s}">Separator after name</option><option value="{s}{n}{s}">Separator both sides</option><option value="{n}{s}{m}">Name, separator, mark</option><option value="「{n}」">「name」</option><option value="『{n}』">『name』</option><option value="【{n}】">【name】</option><option value="〔{n}〕">〔name〕</option><option value="《{n}》">《name》</option><option value="⟦{n}⟧">⟦name⟧</option><option value="‹{n}›">‹name›</option><option value="✦{n}✦">✦name✦</option><option value="⋆{n}⋆">⋆name⋆</option><option value="↳{n}">↳name</option><option value="custom">Custom pattern…</option></select></div><div><label>Custom channel pattern (<code>{n}</code> name, <code>{s}</code> separator, <code>{m}</code> mark)</label><input type="text" id="c_chcustom" data-g="chan" placeholder="{m}{s}{n}"></div></div>
+<div class="row"><div><label>Separator</label><select id="c_sep" data-g="chan"><option value="┃">┃</option><option value="・">・</option><option value="│">│</option><option value="｜">｜</option><option value="»">»</option><option value="✦">✦</option><option value="╏">╏</option><option value="┆">┆</option><option value="┊">┊</option><option value="║">║</option><option value="▏">▏</option><option value="⟡">⟡</option><option value="✧">✧</option><option value="⋆">⋆</option><option value="•">•</option><option value="∙">∙</option><option value="⁝">⁝</option><option value="›">›</option><option value="▸">▸</option><option value="◦">◦</option><option value="↳">↳</option><option value="⋮">⋮</option><option value="none">None</option><option value="custom">Custom…</option></select></div><div><label>Custom separator</label><input type="text" id="c_sepcustom" data-g="chan" placeholder="❥"></div><div><label>Type marks</label><select id="c_mark" data-g="chan"><option value="none">None (clean)</option><option value="sym">Symbols  # ♪ ◈ ✦ ❖</option><option value="geo">Geometric  ◇ ◆ ▲ ● ■</option><option value="arrow">Arrows  › » ⟫ ⟩⟩ ↳</option><option value="dots">Dots  • ◦ ∙ ⁘ ⁙</option></select></div><div><label>Word divider (text channels)</label><select id="c_space" data-g="chan"><option value="-">Hyphen  ( - )</option><option value="_">Underscore  ( _ )</option><option value="・">Dot  ( ・ )</option><option value="·">Middle dot  ( · )</option><option value="˗">Small dash  ( ˗ )</option><option value="—">Em dash  ( — )</option></select></div></div>
 <div class="row">
 <div><label>Slowmode (sec)</label><input type="number" id="c_slow" data-g="chan" value="0" min="0" max="21600"></div>
 <div><label>Default access</label><select id="c_def" data-g="chan"><option value="public">Public</option><option value="readonly">Read-only</option><option value="staff">Staff-only</option></select></div>
@@ -301,6 +301,7 @@ header .dd,.mrow .dd{display:inline-block;width:auto}
 <section class="pane" id="p-help"><div class="ph"><h2>Help</h2><p>Things worth knowing before you build.</p></div>
 <p><b>Gradient roles</b> need Boost Level 3 (enhanced role colors); <b>role icons</b> need Boost Level 2. The tool retries without them if Discord refuses.</p>
 <p><b>Role position:</b> drag the bot's role high in Server Settings → Roles so it can edit/delete roles below it.</p>
+<p><b>Style packs</b> set the channel fonts, category style, separator and frame together. Tweak anything afterwards, and use <b>Custom pattern</b> for your own look: <code>{n}</code> is the name, <code>{s}</code> the separator, <code>{m}</code> the type mark.</p>
 <p><b>Undo</b> deletes everything this dashboard created (tracked in this browser) for the selected server.</p>
 <p><b>Presets</b> (header) save your whole Roles + Channels + Welcome setup under a name, in this browser. Use Export JSON to move them.</p>
 <p><b>Forum / stage / announcement</b> channels need Community enabled. Welcome message needs the bot to have Send Messages there.</p></section>
@@ -338,11 +339,29 @@ const msg=r=>r.data&&r.data.message?r.data.message:JSON.stringify(r.data);
 const note=(r,okm)=>log(r.status<300?'✓ '+okm:'✗ '+msg(r),r.status<300?'ok':'err');
 
 /* fonts */
-const FONTS={'Normal':null,'Bold':[0x1D5D4,0x1D5EE,0x1D7EC],'Bold Serif':[0x1D400,0x1D41A,0x1D7CE],'Italic':[0x1D608,0x1D622,null],'Script':[0x1D4D0,0x1D4EA,null],'Fraktur':[0x1D56C,0x1D586,null],'Monospace':[0x1D670,0x1D68A,0x1D7F6],'Fullwidth':[0xFF21,0xFF41,0xFF10],'Circled':[0x24B6,0x24D0,null],'Small Caps':'SC'};
+const FONTS={'Normal':null,
+'Bold':[0x1D5D4,0x1D5EE,0x1D7EC],'Bold Serif':[0x1D400,0x1D41A,0x1D7CE],
+'Sans':[0x1D5A0,0x1D5BA,0x1D7E2],'Italic':[0x1D608,0x1D622,null],'Bold Italic':[0x1D63C,0x1D656,null],
+'Italic Serif':[0x1D434,0x1D44E,null,{h:'\u210E'}],
+'Script':[0x1D4D0,0x1D4EA,null],
+'Script Light':[0x1D49C,0x1D4B6,null,{B:'\u212C',E:'\u2130',F:'\u2131',H:'\u210B',I:'\u2110',L:'\u2112',M:'\u2133',R:'\u211B',e:'\u212F',g:'\u210A',o:'\u2134'}],
+'Fraktur':[0x1D56C,0x1D586,null],
+'Fraktur Light':[0x1D504,0x1D51E,null,{C:'\u212D',H:'\u210C',I:'\u2111',R:'\u211C',Z:'\u2128'}],
+'Double-struck':[0x1D538,0x1D552,0x1D7D8,{C:'\u2102',H:'\u210D',N:'\u2115',P:'\u2119',Q:'\u211A',R:'\u211D',Z:'\u2124'}],
+'Monospace':[0x1D670,0x1D68A,0x1D7F6],'Fullwidth':[0xFF21,0xFF41,0xFF10],
+'Circled':[0x24B6,0x24D0,null],
+'Circled Filled':[0x1F150,0x1F150,0x2775,{'0':'\u24FF'}],
+'Squared':[0x1F130,0x1F130,null],
+'Parenthesized':[0x249C,0x249C,null],
+'Small Caps':'SC','Superscript':'SUP'};
 const SC={a:'ᴀ',b:'ʙ',c:'ᴄ',d:'ᴅ',e:'ᴇ',f:'ꜰ',g:'ɢ',h:'ʜ',i:'ɪ',j:'ᴊ',k:'ᴋ',l:'ʟ',m:'ᴍ',n:'ɴ',o:'ᴏ',p:'ᴘ',q:'ǫ',r:'ʀ',s:'ꜱ',t:'ᴛ',u:'ᴜ',v:'ᴠ',w:'ᴡ',x:'x',y:'ʏ',z:'ᴢ'};
+const SUP={a:'ᵃ',b:'ᵇ',c:'ᶜ',d:'ᵈ',e:'ᵉ',f:'ᶠ',g:'ᵍ',h:'ʰ',i:'ⁱ',j:'ʲ',k:'ᵏ',l:'ˡ',m:'ᵐ',n:'ⁿ',o:'ᵒ',p:'ᵖ',q:'ᑫ',r:'ʳ',s:'ˢ',t:'ᵗ',u:'ᵘ',v:'ᵛ',w:'ʷ',x:'ˣ',y:'ʸ',z:'ᶻ','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+const MAPS={SC,SUP};
 function stylize(s,f){const m=FONTS[f];if(!m)return s;
-  return Array.from(s).map(ch=>{const c=ch.charCodeAt(0);
-    if(m==='SC')return SC[ch.toLowerCase()]||ch;
+  return Array.from(s).map(ch=>{
+    if(typeof m==='string'){const mp=MAPS[m];return mp[ch.toLowerCase()]||ch}
+    if(m[3]&&m[3][ch])return m[3][ch];
+    const c=ch.charCodeAt(0);
     if(c>=65&&c<=90)return String.fromCodePoint(m[0]+c-65);
     if(c>=97&&c<=122)return String.fromCodePoint(m[1]+c-97);
     if(m[2]!=null&&c>=48&&c<=57)return String.fromCodePoint(m[2]+c-48);
@@ -448,9 +467,18 @@ function parseChan(text){
     const parts=rest.split('|'),ti=tagInfo(rest),name=parts[0].replace(TAGS,'').trim(),extra=parts.slice(1).join('|').replace(TAGS,'').trim();
     if(name)cur.ch.push({name,type,extra,nsfw:ti.nsfw,mode:ti.mode})});
   return cats.filter(c=>c.name||c.ch.length)}
-const fmtCat=(n,s)=>s.c_catstyle.replace('{n}',stylize(s.c_upper?n.toUpperCase():n,s.c_catfont)).slice(0,100);
-function fmtChan(c,s){const base=stylize((c.type===0||c.type===5)?c.name.toLowerCase().replace(/\s+/g,'-'):c.name,s.c_font);
-  return((s.c_sep==='none'?'':s.c_sep)+base).slice(0,100)}
+const MARKS={none:{},sym:{0:'#',2:'♪',5:'◈',13:'✦',15:'❖'},geo:{0:'◇',2:'◆',5:'▲',13:'●',15:'■'},arrow:{0:'›',2:'»',5:'⟫',13:'⟩⟩',15:'↳'},dots:{0:'•',2:'◦',5:'∙',13:'⁘',15:'⁙'}};
+const fmtCat=(n,s)=>{const pat=s.c_catstyle==='custom'?(s.c_catcustom.trim()||'{n}'):s.c_catstyle,p=pat.includes('{n}')?pat:pat+' {n}';
+  return p.split('{n}').join(stylize(s.c_upper?n.toUpperCase():n,s.c_catfont)).slice(0,100)};
+function fmtChan(c,s){
+  const word=s.c_space||'-',
+    base=stylize((c.type===0||c.type===5)?c.name.toLowerCase().replace(/\s+/g,word):c.name,s.c_font),
+    sep=s.c_sep==='none'?'':(s.c_sep==='custom'?s.c_sepcustom.trim():s.c_sep),
+    mark=(MARKS[s.c_mark]||{})[c.type]||'';
+  let pat=s.c_chstyle==='custom'?(s.c_chcustom.trim()||'{s}{n}'):(s.c_chstyle||'{s}{n}');
+  if(!pat.includes('{n}'))pat+='{n}';
+  if(mark&&!pat.includes('{m}'))pat='{m}'+pat;
+  return pat.split('{m}').join(mark).split('{s}').join(sep).split('{n}').join(base).slice(0,100)}
 const LOCK={staff:'staff only',readonly:'read-only'};
 function renderChan(){const s=getState('chan'),el=$('c_prev');el.innerHTML='';
   const pill=(t,c)=>h('span',{className:'pill '+c,textContent:t});
@@ -649,21 +677,45 @@ $('m_cd').onclick=()=>bulk($('m_chans'),id=>'/channels/'+id,loadChans);
 $('s_load').onclick=loadSrv;$('s_save').onclick=saveSrv;$('s_lc').onclick=loadChans;$('s_send').onclick=sendWelcome;
 
 const fire=el=>el.dispatchEvent(new Event('input',{bubbles:true}));
-const RT={'👑 Staff ladder':'Owner | perm:admin icon:👑\nAdmin | perm:admin\nModerator | perm:mod\nHelper | perm:mod\nMember | perm:member nohoist',
-'🎮 Gaming':'Founder | perm:admin\nCaptain | perm:mod\nPro Player | perm:member\nCasual | perm:member nohoist\nStreamer | #9146ff | #ff5c9d',
-'🌈 Colors':'Red | #ff4d4d\nOrange | #ff9f43\nYellow | #feca57\nGreen | #2fd37a\nBlue | #2f8bff\nPurple | #7c5cff\nPink | #ff5c9d',
-'⭐ Levels':'Level 50 | perm:member\nLevel 25 | perm:member\nLevel 10 | perm:member\nLevel 1 | perm:member nohoist',
-'🔇 Utility':'Muted | perm:muted nohoist\nVerified | perm:member nohoist\nBooster | #ff73fa nohoist'};
-const CT={'🎮 Gaming':'# Info\nannounce: announcements [readonly]\ntext: rules [readonly]\ntext: roles\n\n# Chat\ntext: general\ntext: clips\ntext: looking for group\nforum: strategy\n\n# Voice\nvoice: Lobby\nvoice: Squad 1 | 4\nvoice: Squad 2 | 4\nvoice: AFK\n\n# Staff [staff]\ntext: staff chat\nvoice: Staff Room',
-'🌍 Community':'# Welcome\nannounce: announcements [readonly]\ntext: rules | Read before chatting [readonly]\ntext: introductions\n\n# Community\ntext: general | Say hi!\ntext: media\ntext: memes\nforum: suggestions\n\n# Voice\nvoice: Lounge\nvoice: Music | 10\nstage: Events',
-'🎫 Support':'# Start Here\nannounce: updates [readonly]\ntext: faq [readonly]\n\n# Help\nforum: tickets\ntext: general help\n\n# Staff [staff]\ntext: staff chat\ntext: logs [readonly]',
-'📚 Study':'# Info\ntext: rules [readonly]\nannounce: announcements [readonly]\n\n# Study\ntext: general\nforum: homework help\ntext: resources\n\n# Focus Rooms\nvoice: Silent Study | 10\nvoice: Group Study | 8\nstage: Study Talks'};
-const GR=[['Sunset','#ff7e5f','#feb47b'],['Ocean','#00c6ff','#0072ff'],['Neon','#ff00cc','#3333ff'],['Aurora','#00ffa3','#7c5cff'],['Fire','#f12711','#f5af19'],['Mint','#11998e','#38ef7d'],['Candy','#ff5c9d','#7c5cff']];
+const RT={'Staff ladder':'Owner | perm:admin icon:👑\nAdmin | perm:admin\nModerator | perm:mod\nHelper | perm:mod\nMember | perm:member nohoist',
+'Gaming':'Founder | perm:admin\nCaptain | perm:mod\nPro Player | perm:member\nCasual | perm:member nohoist\nStreamer | #9146ff | #ff5c9d',
+'Colors':'Red | #ff4d4d\nOrange | #ff9f43\nYellow | #feca57\nGreen | #2fd37a\nBlue | #2f8bff\nPurple | #7c5cff\nPink | #ff5c9d',
+'Levels':'Level 50 | perm:member\nLevel 25 | perm:member\nLevel 10 | perm:member\nLevel 1 | perm:member nohoist',
+'Utility':'Muted | perm:muted nohoist\nVerified | perm:member nohoist\nBooster | #ff73fa nohoist',
+'Creator':'Owner | perm:admin\nManager | perm:mod\nContent Team | perm:member\nSubscriber | #ff5c9d perm:member\nMember | perm:member nohoist',
+'Esports':'Owner | perm:admin\nCoach | perm:mod\nCaptain | perm:mod\nPlayer | #2f8bff perm:member\nSub | perm:member\nFan | perm:member nohoist',
+'Ranks':'Radiant | #ff4d6d\nDiamond | #4cc9f0\nPlatinum | #5eead4\nGold | #fbbf24\nSilver | #cbd5e1\nBronze | #c2410c',
+'Pronouns':'He/Him | #4fa3ff nohoist perm:none\nShe/Her | #ff6fae nohoist perm:none\nThey/Them | #b27cff nohoist perm:none\nAsk Me | #aaaaaa nohoist perm:none'};
+const CT={'Gaming':'# Info\nannounce: announcements [readonly]\ntext: rules [readonly]\ntext: roles\n\n# Chat\ntext: general\ntext: clips\ntext: looking for group\nforum: strategy\n\n# Voice\nvoice: Lobby\nvoice: Squad 1 | 4\nvoice: Squad 2 | 4\nvoice: AFK\n\n# Staff [staff]\ntext: staff chat\nvoice: Staff Room',
+'Community':'# Welcome\nannounce: announcements [readonly]\ntext: rules | Read before chatting [readonly]\ntext: introductions\n\n# Community\ntext: general | Say hi!\ntext: media\ntext: memes\nforum: suggestions\n\n# Voice\nvoice: Lounge\nvoice: Music | 10\nstage: Events',
+'Support':'# Start Here\nannounce: updates [readonly]\ntext: faq [readonly]\n\n# Help\nforum: tickets\ntext: general help\n\n# Staff [staff]\ntext: staff chat\ntext: logs [readonly]',
+'Study':'# Info\ntext: rules [readonly]\nannounce: announcements [readonly]\n\n# Study\ntext: general\nforum: homework help\ntext: resources\n\n# Focus Rooms\nvoice: Silent Study | 10\nvoice: Group Study | 8\nstage: Study Talks',
+'Creator':'# Welcome\nannounce: announcements [readonly]\ntext: rules [readonly]\ntext: introductions\n\n# Content\nannounce: new uploads [readonly]\ntext: chat\ntext: clips and highlights\ntext: fan art\nforum: suggestions\n\n# Live\nstage: Stream Hangout\nvoice: Watch Party\nvoice: Chill',
+'Esports':'# Info\nannounce: announcements [readonly]\ntext: rules [readonly]\ntext: schedule [readonly]\n\n# Team\ntext: team chat\ntext: strategy\ntext: vod review\nforum: scrims\n\n# Voice\nvoice: Comms 1 | 5\nvoice: Comms 2 | 5\nvoice: Scrims | 10\n\n# Staff [staff]\ntext: staff chat\nvoice: Staff Room',
+'Roleplay':'# Out of Character\nannounce: announcements [readonly]\ntext: rules [readonly]\ntext: lore and world [readonly]\ntext: ooc chat\ntext: character sheets\n\n# In Character\ntext: tavern\ntext: marketplace\ntext: wilderness\nforum: quests\n\n# Voice\nvoice: Campfire\nstage: Story Night',
+'Business':'# Company\nannounce: announcements [readonly]\ntext: general\ntext: introductions\n\n# Teams\ntext: engineering\ntext: design\ntext: marketing\ntext: sales\n\n# Meetings\nvoice: Standup | 10\nvoice: Meeting Room 1 | 8\nstage: All Hands\n\n# Leadership [staff]\ntext: leads chat',
+'Minecraft':'# Info\nannounce: server news [readonly]\ntext: rules [readonly]\ntext: server info [readonly]\n\n# Chat\ntext: general\ntext: builds\ntext: screenshots\ntext: trading\nforum: suggestions\n\n# Voice\nvoice: Lounge\nvoice: Build Team | 6'};
+const GR=[['Sunset','#ff7e5f','#feb47b'],['Ocean','#00c6ff','#0072ff'],['Neon','#ff00cc','#3333ff'],['Aurora','#00ffa3','#7c5cff'],['Fire','#f12711','#f5af19'],['Mint','#11998e','#38ef7d'],['Candy','#ff5c9d','#7c5cff'],['Gold','#f7971e','#ffd200'],['Ice','#a8c0ff','#3f2b96'],['Lava','#ff512f','#dd2476'],['Vapor','#ff77e9','#6ee7ff'],['Forest','#134e5e','#71b280'],['Royal','#654ea3','#eaafc8'],['Slate','#bdc3c7','#2c3e50']];
 const chips=(box,o,ta)=>Object.keys(o).forEach(k=>box.append(h('button',{textContent:k,onclick:()=>{$(ta).value=o[k];fire($(ta))}})));
 chips($('r_tpl'),RT,'r_text');chips($('c_tpl'),CT,'c_text');
 GR.forEach(g=>{const b=h('button',{textContent:g[0],onclick:()=>{$('r_c1').value=g[1];$('r_c2').value=g[2];$('r_mode').value='all';fire($('r_c1'))}});b.style.cssText='background:linear-gradient(90deg,'+g[1]+','+g[2]+');color:#fff;border:0';$('r_sw').append(b)});
 [['m_rf','m_roles'],['m_cf','m_chans']].forEach(a=>$(a[0]).oninput=()=>$(a[1]).querySelectorAll('.mrow').forEach(r=>{r.style.display=r.querySelector('input[type=text]').value.toLowerCase().includes($(a[0]).value.toLowerCase())?'':'none'}));
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>document.querySelector('.tab[data-t="'+b.dataset.go+'"]').click());
+const PACKS={
+'Clean':{c_catstyle:'{n}',c_chstyle:'{s}{n}',c_sep:'┃',c_mark:'none',c_font:'Normal',c_catfont:'Normal',c_upper:true,c_space:'-'},
+'Aesthetic':{c_catstyle:'⋆｡°✩ {n} ✩°｡⋆',c_chstyle:'{s}{n}',c_sep:'・',c_mark:'none',c_font:'Normal',c_catfont:'Small Caps',c_upper:false,c_space:'-'},
+'Gamer':{c_catstyle:'◤ {n} ◢',c_chstyle:'{s}{n}',c_sep:'»',c_mark:'geo',c_font:'Normal',c_catfont:'Bold',c_upper:true,c_space:'-'},
+'Royal':{c_catstyle:'༺ {n} ༻',c_chstyle:'{s}{n}',c_sep:'✦',c_mark:'none',c_font:'Normal',c_catfont:'Script',c_upper:false,c_space:'-'},
+'Minimal':{c_catstyle:'・{n}',c_chstyle:'{n}',c_sep:'┃',c_mark:'none',c_font:'Normal',c_catfont:'Normal',c_upper:false,c_space:'-'},
+'Brackets':{c_catstyle:'【 {n} 】',c_chstyle:'〔{n}〕',c_sep:'┃',c_mark:'none',c_font:'Normal',c_catfont:'Normal',c_upper:true,c_space:'-'},
+'Terminal':{c_catstyle:'[ {n} ]',c_chstyle:'{s}{n}',c_sep:'║',c_mark:'arrow',c_font:'Monospace',c_catfont:'Monospace',c_upper:true,c_space:'-'},
+'Dreamy':{c_catstyle:'☾ {n} ☽',c_chstyle:'{s}{n}',c_sep:'⋆',c_mark:'none',c_font:'Normal',c_catfont:'Italic',c_upper:false,c_space:'・'},
+'Bold Block':{c_catstyle:'▬▬ {n} ▬▬',c_chstyle:'{s}{n}',c_sep:'┃',c_mark:'none',c_font:'Normal',c_catfont:'Double-struck',c_upper:true,c_space:'-'},
+'Gothic':{c_catstyle:'『 {n} 』',c_chstyle:'{s}{n}',c_sep:'│',c_mark:'none',c_font:'Normal',c_catfont:'Fraktur',c_upper:false,c_space:'-'}};
+Object.keys(PACKS).forEach(k=>$('c_pk').append(h('button',{textContent:k,onclick:()=>{const p=PACKS[k];
+  Object.keys(p).forEach(id=>{const e=$(id);if(e.type==='checkbox')e.checked=p[id];else e.value=p[id]});fire($('c_text'))}})));
+[['None','',''],['','✦ ',' ✦'],['','【','】'],['','・',''],['','⟦ ',' ⟧'],['','— ',' —'],['','「','」'],['','❖ ',''],['','☾ ',' ☽'],['','⋆ ',' ⋆']].forEach(f=>
+  $('r_fr').append(h('button',{textContent:f[0]||(f[1]+'Name'+f[2]),onclick:()=>{$('r_prefix').value=f[1];$('r_suffix').value=f[2];fire($('r_prefix'))}})));
 async function loadHome(){
   if(!gid())return;
   try{const[g,r,c]=await Promise.all([api('GET','/guilds/'+gid()+'?with_counts=true'),api('GET','/guilds/'+gid()+'/roles'),api('GET','/guilds/'+gid()+'/channels')]),d=g.data;
