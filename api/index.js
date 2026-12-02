@@ -5,7 +5,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const ALLOWED = [
   ['GET', /^\/users\/@me\/guilds$/],
-  ['GET', /^\/guilds\/\d+$/], ['PATCH', /^\/guilds\/\d+$/],
+  ['GET', /^\/guilds\/\d+(\?[\w=&]*)?$/], ['PATCH', /^\/guilds\/\d+$/],
   ['GET', /^\/guilds\/\d+\/roles$/], ['POST', /^\/guilds\/\d+\/roles$/],
   ['PATCH', /^\/guilds\/\d+\/roles\/\d+$/], ['DELETE', /^\/guilds\/\d+\/roles\/\d+$/],
   ['GET', /^\/guilds\/\d+\/channels$/], ['POST', /^\/guilds\/\d+\/channels$/],
@@ -86,6 +86,28 @@ button.dng{border-color:#ff6b6b;color:#ff6b6b}button:disabled{opacity:.5;cursor:
 #login div{background:var(--card);border:1px solid var(--line);padding:26px;border-radius:14px;width:320px}
 .badge{font-size:12px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
 code{background:var(--inp);padding:1px 5px;border-radius:4px}
+
+body{display:grid;grid-template-columns:230px 1fr;grid-template-rows:auto 1fr;min-height:100vh;background:radial-gradient(900px 500px at 8% -10%,color-mix(in srgb,var(--acc) 28%,transparent),transparent),radial-gradient(800px 500px at 100% 0,color-mix(in srgb,var(--acc2) 20%,transparent),transparent),var(--bg);background-attachment:fixed}
+header{grid-column:1/-1;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--card) 82%,transparent)}
+h1{font-size:20px;letter-spacing:.3px}
+.tabs{grid-column:1;grid-row:2;flex-direction:column;flex-wrap:nowrap;padding:16px 12px;position:sticky;top:64px;align-self:start;gap:4px}
+.tab{text-align:left;border-radius:10px;padding:11px 14px;transition:.15s}
+.tab:hover{background:color-mix(in srgb,var(--acc) 12%,transparent);border-color:transparent}
+.tab.on{background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 30%,transparent),transparent);border-color:transparent;border-left:3px solid var(--acc);color:var(--txt);font-weight:600}
+main{grid-column:2;grid-row:2;padding:16px 22px 28px;min-width:0}
+.pane{border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.25);animation:fade .25s;backdrop-filter:blur(6px)}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+button{transition:.15s}button:hover{transform:translateY(-1px)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chips button{padding:5px 11px;border-radius:99px;font-size:12px}
+.dry{display:flex!important;gap:5px;align-items:center;margin:0!important;color:var(--txt)!important;font-size:12px!important;border:1px solid var(--line);padding:6px 10px;border-radius:8px}.dry input{width:auto}
+.hero{display:flex;gap:16px;align-items:center;margin-bottom:16px}.hero img{width:72px;height:72px;border-radius:18px;display:none}.hero h2{margin:0;font-size:24px}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:14px}
+.stat{background:var(--inp);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:2px}
+.stat b{font-size:26px;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}.stat span{color:var(--mut);font-size:12px}
+#toasts{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:20}
+.toast{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);padding:10px 14px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:320px;animation:fade .2s}
+.toast.err{border-left-color:#ff6b6b}.toast.ok{border-left-color:#2fbf6a}
+@media(max-width:800px){body{grid-template-columns:1fr}.tabs{grid-column:1;grid-row:auto;flex-direction:row;overflow:auto;position:static;padding:10px 14px}main{grid-column:1;grid-row:auto;padding:12px}}
 </style></head><body>
 
 <div id="login"><div><h1>Server Builder</h1><label>Dashboard password</label>
@@ -98,14 +120,18 @@ code{background:var(--inp);padding:1px 5px;border-radius:4px}
 <input type="text" id="pn" placeholder="preset name" style="width:130px"><select id="ps"></select>
 <button id="pSave">Save</button><button id="pLoad">Load</button><button id="pDel">Del</button>
 <select id="theme"><option value="dark">Dark</option><option value="light">Light</option><option value="midnight">Midnight</option><option value="rose">Rose</option><option value="forest">Forest</option></select>
-<button id="logout">Log out</button>
+<label class="dry" title="Simulate everything, change nothing"><input type="checkbox" id="dry"> Dry run</label><button id="logout">Log out</button>
 </header>
 
-<div class="tabs"><button class="tab on" data-t="roles">Roles</button><button class="tab" data-t="chan">Channels</button><button class="tab" data-t="manage">Manage existing</button><button class="tab" data-t="srv">Server</button><button class="tab" data-t="help">Help</button></div>
+<div class="tabs"><button class="tab on" data-t="home">🏠 Overview</button><button class="tab" data-t="roles">🎭 Roles</button><button class="tab" data-t="chan">💬 Channels</button><button class="tab" data-t="manage">🛠️ Manage existing</button><button class="tab" data-t="srv">⚙️ Server</button><button class="tab" data-t="help">❓ Help</button></div>
 <main>
 
-<section class="pane on" id="p-roles"><div class="grid"><div>
-<label>One role per line. Extras after <code>|</code> in any order: <code>#hex #hex hoist nohoist mention nomention perm:mod icon:🔥</code></label>
+<section class="pane on" id="p-home"><div class="hero"><img id="h_icon" alt=""><div><h2 id="h_name">Pick a server</h2><small id="h_sub"></small></div></div>
+<div class="stats" id="h_stats"></div><h3>Quick start</h3>
+<div class="chips"><button class="pri" data-go="roles">Build roles</button><button class="pri" data-go="chan">Build channels</button><button data-go="manage">Manage existing</button><button data-go="srv">Server settings</button></div>
+<p><small>Tip: tick <b>Dry run</b> in the top bar to preview every action in the log without changing your server.</small></p></section>
+<section class="pane" id="p-roles"><div class="grid"><div>
+<label>Quick templates</label><div class="chips" id="r_tpl"></div><label>Gradient palettes</label><div class="chips" id="r_sw"></div><label>One role per line. Extras after <code>|</code> in any order: <code>#hex #hex hoist nohoist mention nomention perm:mod icon:🔥</code></label>
 <textarea id="r_text" data-g="roles" placeholder="Owner | perm:admin icon:👑&#10;Moderator | perm:mod&#10;Member | #00ffa3 | #0066ff | perm:member&#10;Muted | perm:muted nohoist"></textarea>
 <div class="row">
 <div><label>Gradient mode</label><select id="r_mode" data-g="roles"><option value="all">Same gradient on every role</option><option value="spread">Flow gradient across list</option><option value="solid">Solid (color 1)</option></select></div>
@@ -126,7 +152,7 @@ code{background:var(--inp);padding:1px 5px;border-radius:4px}
 </div><div><label>Live preview</label><div class="preview" id="r_prev"></div></div></div></section>
 
 <section class="pane" id="p-chan"><div class="grid"><div>
-<label><code># Category [staff]</code> then <code>type: name | topic or limit [nsfw] [staff] [readonly]</code> — types: text, voice, announce, stage, forum</label>
+<label>Quick templates</label><div class="chips" id="c_tpl"></div><label><code># Category [staff]</code> then <code>type: name | topic or limit [nsfw] [staff] [readonly]</code> — types: text, voice, announce, stage, forum</label>
 <textarea id="c_text" data-g="chan"></textarea>
 <div class="row"><div><label>Channel font</label><select id="c_font" data-g="chan"></select></div><div><label>Category font</label><select id="c_catfont" data-g="chan"></select></div></div>
 <div class="row">
@@ -146,8 +172,8 @@ code{background:var(--inp);padding:1px 5px;border-radius:4px}
 </div><div><label>Live preview</label><div class="preview" id="c_prev"></div></div></div></section>
 
 <section class="pane" id="p-manage"><div class="grid" style="grid-template-columns:1fr 1fr">
-<div><div class="btns" style="margin:0 0 8px"><button id="m_rl">Load roles</button><button class="dng" id="m_rd">Delete selected</button></div><div class="list" id="m_roles"></div></div>
-<div><div class="btns" style="margin:0 0 8px"><button id="m_cl">Load channels</button><button class="dng" id="m_cd">Delete selected</button></div><div class="list" id="m_chans"></div></div></div>
+<div><div class="btns" style="margin:0 0 8px"><button id="m_rl">Load roles</button><button class="dng" id="m_rd">Delete selected</button></div><input type="text" id="m_rf" placeholder="🔍 Filter roles…" style="margin-bottom:6px"><div class="list" id="m_roles"></div></div>
+<div><div class="btns" style="margin:0 0 8px"><button id="m_cl">Load channels</button><button class="dng" id="m_cd">Delete selected</button></div><input type="text" id="m_cf" placeholder="🔍 Filter channels…" style="margin-bottom:6px"><div class="list" id="m_chans"></div></div></div>
 <p><small>Rename by editing a name and leaving the box. ▲▼ reorder within the same category. Dropdowns apply permission presets or channel access immediately.</small></p></section>
 
 <section class="pane" id="p-srv"><div class="grid" style="grid-template-columns:1fr 1fr"><div>
@@ -168,19 +194,21 @@ code{background:var(--inp);padding:1px 5px;border-radius:4px}
 <p><b>Presets</b> (header) save your whole Roles + Channels + Welcome setup under a name, in this browser. Use Export JSON to move them.</p>
 <p><b>Forum / stage / announcement</b> channels need Community enabled. Welcome message needs the bot to have Send Messages there.</p></section>
 
-<div id="log"></div></main>
+<div id="log"></div></main><div id="toasts"></div>
 
 <script>
 const $=i=>document.getElementById(i);
 const h=(t,p,...c)=>{const e=document.createElement(t);Object.assign(e,p||{});c.forEach(x=>e.append(x));return e};
 let pw=sessionStorage.getItem('sb_pw')||'',solidOnly=false;
 async function api(method,path,body){
+  if($('dry')&&$('dry').checked&&method!=='GET'){log('[dry run] '+method+' '+path+(body&&body.name?' — '+body.name:''));return{status:200,data:{id:'dry'}}}
   const r=await fetch('/api/index',{method:'POST',headers:{'Content-Type':'application/json','x-password':pw},body:JSON.stringify({method,path,body})});
   const j=await r.json();
   if(r.status===401){logout();throw new Error('Wrong password')}
   if(r.status!==200)throw new Error(j.error||'Server error');
   return j}
-function log(m,c){const d=h('div',{className:c||'inf',textContent:m});$('log').append(d);$('log').scrollTop=1e9}
+function log(m,c){const d=h('div',{className:c||'inf',textContent:m});$('log').append(d);$('log').scrollTop=1e9;if(c==='err'||/^Done/.test(m))toast(m,c)}
+function toast(m,c){const t=h('div',{className:'toast '+(c||''),textContent:m});$('toasts').append(t);while($('toasts').children.length>4)$('toasts').firstChild.remove();setTimeout(()=>t.remove(),3800)}
 const gid=()=>$('guild').value, gname=()=>$('guild').selectedOptions[0]?.textContent||'';
 const msg=r=>r.data&&r.data.message?r.data.message:JSON.stringify(r.data);
 const note=(r,okm)=>log(r.status<300?'✓ '+okm:'✗ '+msg(r),r.status<300?'ok':'err');
@@ -229,7 +257,7 @@ function imp(type,cb){const i=h('input',{type:'file',accept:'.json'});
 
 /* created-items registry (for undo) */
 let CR=store('sb_created',[]);
-const track=(t,id,name)=>{CR.push({g:gid(),t,id,name});save('sb_created',CR)};
+const track=(t,id,name)=>{if(id==='dry')return;CR.push({g:gid(),t,id,name});save('sb_created',CR)};
 async function undo(){
   const mine=CR.filter(x=>x.g===gid());if(!mine.length)return log('Nothing tracked to undo for this server.','err');
   if(!confirm('Delete '+mine.length+' roles/channels this tool created on this server?'))return;
@@ -402,7 +430,7 @@ async function loadGuilds(){
   const res=await api('GET','/users/@me/guilds');if(res.status!==200)throw new Error(msg(res));
   $('login').style.display='none';$('guild').innerHTML='';
   res.data.forEach(g=>$('guild').append(h('option',{value:g.id,textContent:g.name})));
-  if(!res.data.length)log('The bot is not in any server yet. Invite it first.','err');checkFeat()}
+  if(!res.data.length)log('The bot is not in any server yet. Invite it first.','err');checkFeat();loadHome()}
 async function checkFeat(){
   if(!gid())return;try{const r=await api('GET','/guilds/'+gid()),f=(r.data&&r.data.features)||[];solidOnly=!f.includes('ENHANCED_ROLE_COLORS');
     $('feat').textContent=solidOnly?'Gradients: need Boost L3 (solid fallback)':'Gradients: supported ✓'}catch(e){}}
@@ -414,7 +442,7 @@ try{GROUPS.forEach(g=>{const s=localStorage.getItem('sb_'+g);if(s)setState(g,JSO
 document.querySelectorAll('[data-g]').forEach(e=>['input','change'].forEach(ev=>e.addEventListener(ev,()=>{renderRoles();renderChan();persist()})));
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab,.pane').forEach(x=>x.classList.remove('on'));t.classList.add('on');$('p-'+t.dataset.t).classList.add('on')});
 $('loginBtn').onclick=doLogin;$('pw').onkeydown=e=>{if(e.key==='Enter')doLogin()};
-$('logout').onclick=logout;$('guild').onchange=checkFeat;
+$('logout').onclick=logout;$('guild').onchange=()=>{checkFeat();loadHome()};
 $('r_go').onclick=createRoles;$('r_pull').onclick=pullRoles;$('r_undo').onclick=undo;$('c_undo').onclick=undo;
 $('r_exp').onclick=()=>dl('roles.json',{type:'roles',version:2,state:getState('roles')});
 $('r_imp').onclick=()=>imp('roles',s=>{setState('roles',s);renderRoles();persist()});
@@ -425,6 +453,32 @@ $('m_rl').onclick=loadRoles;$('m_cl').onclick=loadChans;
 $('m_rd').onclick=()=>bulk($('m_roles'),id=>'/guilds/'+gid()+'/roles/'+id,loadRoles);
 $('m_cd').onclick=()=>bulk($('m_chans'),id=>'/channels/'+id,loadChans);
 $('s_load').onclick=loadSrv;$('s_save').onclick=saveSrv;$('s_lc').onclick=loadChans;$('s_send').onclick=sendWelcome;
+
+const fire=el=>el.dispatchEvent(new Event('input',{bubbles:true}));
+const RT={'👑 Staff ladder':'Owner | perm:admin icon:👑\nAdmin | perm:admin\nModerator | perm:mod\nHelper | perm:mod\nMember | perm:member nohoist',
+'🎮 Gaming':'Founder | perm:admin\nCaptain | perm:mod\nPro Player | perm:member\nCasual | perm:member nohoist\nStreamer | #9146ff | #ff5c9d',
+'🌈 Colors':'Red | #ff4d4d\nOrange | #ff9f43\nYellow | #feca57\nGreen | #2fd37a\nBlue | #2f8bff\nPurple | #7c5cff\nPink | #ff5c9d',
+'⭐ Levels':'Level 50 | perm:member\nLevel 25 | perm:member\nLevel 10 | perm:member\nLevel 1 | perm:member nohoist',
+'🔇 Utility':'Muted | perm:muted nohoist\nVerified | perm:member nohoist\nBooster | #ff73fa nohoist'};
+const CT={'🎮 Gaming':'# Info\nannounce: announcements [readonly]\ntext: rules [readonly]\ntext: roles\n\n# Chat\ntext: general\ntext: clips\ntext: looking for group\nforum: strategy\n\n# Voice\nvoice: Lobby\nvoice: Squad 1 | 4\nvoice: Squad 2 | 4\nvoice: AFK\n\n# Staff [staff]\ntext: staff chat\nvoice: Staff Room',
+'🌍 Community':'# Welcome\nannounce: announcements [readonly]\ntext: rules | Read before chatting [readonly]\ntext: introductions\n\n# Community\ntext: general | Say hi!\ntext: media\ntext: memes\nforum: suggestions\n\n# Voice\nvoice: Lounge\nvoice: Music | 10\nstage: Events',
+'🎫 Support':'# Start Here\nannounce: updates [readonly]\ntext: faq [readonly]\n\n# Help\nforum: tickets\ntext: general help\n\n# Staff [staff]\ntext: staff chat\ntext: logs [readonly]',
+'📚 Study':'# Info\ntext: rules [readonly]\nannounce: announcements [readonly]\n\n# Study\ntext: general\nforum: homework help\ntext: resources\n\n# Focus Rooms\nvoice: Silent Study | 10\nvoice: Group Study | 8\nstage: Study Talks'};
+const GR=[['Sunset','#ff7e5f','#feb47b'],['Ocean','#00c6ff','#0072ff'],['Neon','#ff00cc','#3333ff'],['Aurora','#00ffa3','#7c5cff'],['Fire','#f12711','#f5af19'],['Mint','#11998e','#38ef7d'],['Candy','#ff5c9d','#7c5cff']];
+const chips=(box,o,ta)=>Object.keys(o).forEach(k=>box.append(h('button',{textContent:k,onclick:()=>{$(ta).value=o[k];fire($(ta))}})));
+chips($('r_tpl'),RT,'r_text');chips($('c_tpl'),CT,'c_text');
+GR.forEach(g=>{const b=h('button',{textContent:g[0],onclick:()=>{$('r_c1').value=g[1];$('r_c2').value=g[2];$('r_mode').value='all';fire($('r_c1'))}});b.style.cssText='background:linear-gradient(90deg,'+g[1]+','+g[2]+');color:#fff;border:0';$('r_sw').append(b)});
+[['m_rf','m_roles'],['m_cf','m_chans']].forEach(a=>$(a[0]).oninput=()=>$(a[1]).querySelectorAll('.mrow').forEach(r=>{r.style.display=r.querySelector('input[type=text]').value.toLowerCase().includes($(a[0]).value.toLowerCase())?'':'none'}));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>document.querySelector('.tab[data-t="'+b.dataset.go+'"]').click());
+async function loadHome(){
+  if(!gid())return;
+  try{const[g,r,c]=await Promise.all([api('GET','/guilds/'+gid()+'?with_counts=true'),api('GET','/guilds/'+gid()+'/roles'),api('GET','/guilds/'+gid()+'/channels')]),d=g.data;
+    $('h_name').textContent=d.name;$('h_sub').textContent='Boost tier '+d.premium_tier+' · ID '+d.id;
+    const ic=$('h_icon');ic.style.display=d.icon?'block':'none';if(d.icon)ic.src='https://cdn.discordapp.com/icons/'+d.id+'/'+d.icon+'.png?size=128';
+    $('h_stats').innerHTML='';
+    [['👥 Members',d.approximate_member_count],['🟢 Online',d.approximate_presence_count],['🚀 Boosts',d.premium_subscription_count],['🏷️ Roles',Array.isArray(r.data)?r.data.length-1:null],['💬 Channels',Array.isArray(c.data)?c.data.length:null]]
+    .forEach(x=>$('h_stats').append(h('div',{className:'stat'},h('b',{textContent:x[1]==null?'—':x[1]}),h('span',{textContent:x[0]}))))
+  }catch(e){}}
 drawPresets();renderRoles();renderChan();
 if(pw)loadGuilds().catch(()=>logout());
 </script></body></html>`;
