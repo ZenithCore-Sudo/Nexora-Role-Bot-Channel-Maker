@@ -1,4 +1,1 @@
-{
-  "rewrites": [{ "source": "/", "destination": "/api/index" }],
-  "functions": { "api/index.js": { "maxDuration": 60 } }
-}
+{ "name": "server-builder", "version": "1.0.0", "engines": { "node": "20.x" } }
