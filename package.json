@@ -1,1 +1,1 @@
-{ "name": "server-builder", "version": "1.0.0", "engines": { "node": "20.x" } }
+{ "name": "server-builder", "version": "1.0.0", "engines": { "node": "26.x" } }
